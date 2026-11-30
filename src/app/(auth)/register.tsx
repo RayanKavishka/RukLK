@@ -1,12 +1,12 @@
 import Screen from "@/components/Screen";
 import { useKeyboardVisible } from "@/hooks/useKeyboardVisible";
+import { useLoader } from "@/hooks/useLoader";
 import { registerUser } from "@/service/auth.service";
 import { showError, showSuccess } from "@/utils/toast";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
-  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   Text,
@@ -18,24 +18,26 @@ import {
 const RegisterScreen = () => {
   const router = useRouter();
   const keyboardVisible = useKeyboardVisible();
+  const { showLoader, hideLoader } = useLoader();
+
   const [fullName, setFullName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [confirmPass, setConfirmPass] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(false);
 
   const handleSignup = async () => {
     if (!fullName.trim() || !email.trim() || !password) {
       showError("Please fill in all fields.");
       return;
     }
+
     if (password !== confirmPass) {
       showError("Passwords do not match.");
       return;
     }
 
     try {
-      setLoading(true);
+      showLoader();
       await registerUser(fullName.trim(), email.trim(), password);
       showSuccess("Your account has been created successfully.");
       router.replace("/login");
@@ -44,9 +46,9 @@ const RegisterScreen = () => {
       const message =
         error instanceof Error ? error.message : "Something went wrong.";
       showError(message);
-      
+
     } finally {
-      setLoading(false);
+      hideLoader();
     }
   };
 
@@ -164,17 +166,12 @@ const RegisterScreen = () => {
 
             <TouchableOpacity
               onPress={handleSignup}
-              disabled={loading}
               activeOpacity={0.8}
               className="mt-2 h-14 items-center justify-center rounded-2xl bg-[#1E6B2E]"
             >
-              {loading ? (
-                <ActivityIndicator color="#FFFFFF" />
-              ) : (
-                <Text className="text-base font-extrabold text-white">
-                  Sign up
-                </Text>
-              )}
+              <Text className="text-base font-extrabold text-white">
+                Sign up
+              </Text>
             </TouchableOpacity>
 
             <View className="flex-row flex-wrap items-center justify-center gap-1.5">
@@ -194,5 +191,7 @@ const RegisterScreen = () => {
     </Screen>
   );
 };
+
+
 
 export default RegisterScreen;

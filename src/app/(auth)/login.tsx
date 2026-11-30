@@ -1,12 +1,12 @@
 import Screen from "@/components/Screen";
 import { useKeyboardVisible } from "@/hooks/useKeyboardVisible";
+import { useLoader } from "@/hooks/useLoader";
 import { loginUser } from "@/service/auth.service";
 import { showError, showSuccess } from "@/utils/toast";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import {
-  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   Text,
@@ -18,9 +18,10 @@ import {
 const LoginScreen = () => {
   const router = useRouter();
   const keyboardVisible = useKeyboardVisible();
+  const { showLoader, hideLoader } = useLoader();
+
   const [email, setEmail] = useState<string>("");
   const [password, setPassword] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(false);
 
   const handleSignin = async () => {
     if (!email.trim() || !password) {
@@ -29,7 +30,7 @@ const LoginScreen = () => {
     }
 
     try {
-      setLoading(true);
+      showLoader();
       await loginUser(email.trim(), password);
       showSuccess("Login successfully!");
 
@@ -37,9 +38,9 @@ const LoginScreen = () => {
       const message =
         error instanceof Error ? error.message : "Something went wrong.";
       showError(message);
-      
+
     } finally {
-      setLoading(false);
+      hideLoader();
     }
   };
 
@@ -128,17 +129,12 @@ const LoginScreen = () => {
 
             <TouchableOpacity
               onPress={handleSignin}
-              disabled={loading}
               activeOpacity={0.8}
               className="mt-2 h-14 items-center justify-center rounded-2xl bg-[#1E6B2E]"
             >
-              {loading ? (
-                <ActivityIndicator color="#FFFFFF" />
-              ) : (
-                <Text className="text-base font-extrabold text-white">
-                  Sign in
-                </Text>
-              )}
+              <Text className="text-base font-extrabold text-white">
+                Sign in
+              </Text>
             </TouchableOpacity>
 
             <View className="flex-row flex-wrap items-center justify-center gap-1.5">
@@ -160,5 +156,7 @@ const LoginScreen = () => {
     </Screen>
   );
 };
+
+
 
 export default LoginScreen;
