@@ -9,9 +9,11 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getFirestore } from "firebase/firestore";
 
+
+
 const firebaseConfig = {
-  apiKey: "AIzaSyD2uCjCiBzlFBpxFwJ_ZPtHAkPtRUWxq9U",
-  authDomain: "ruklk-2026.firebaseapp.com",
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
   projectId: "ruklk-2026",
   storageBucket: "ruklk-2026.firebasestorage.app",
   messagingSenderId: "268269185109",
