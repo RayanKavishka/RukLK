@@ -94,10 +94,12 @@ const DashboardLayout = () => {
             position: "absolute",
             left: 16,
             right: 16,
-            bottom: Math.max(insets.bottom, 16),
+            bottom: Math.max(insets.bottom, 16) - 12,
             height: 68,
-            marginLeft: 35,
-            marginRight: 35,
+            marginLeft: 30,
+            marginRight: 30,
+            marginTop: 20,
+            marginBottom: 0,
             paddingTop: 0,
             paddingBottom: 0,
             borderTopWidth: 0,
@@ -113,7 +115,7 @@ const DashboardLayout = () => {
 
           tabBarBackground: () => (
             <BlurView
-              intensity={60}
+              intensity={100}
               tint="light"
               experimentalBlurMethod="dimezisBlurView"
               style={[
@@ -121,7 +123,7 @@ const DashboardLayout = () => {
                 {
                   borderRadius: 34,
                   overflow: "hidden",
-                  backgroundColor: "rgba(255,255,255,0.45)",
+                  backgroundColor: "rgba(255,255,255,0.25)",
                   borderWidth: 1,
                   borderColor: "rgba(255,255,255,0.75)",
                 },
