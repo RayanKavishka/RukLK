@@ -34,6 +34,8 @@ const LoginScreen = () => {
       await loginUser(email.trim(), password);
       showSuccess("Login successfully!");
 
+      router.replace("/home");
+
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Something went wrong.";
