@@ -35,9 +35,6 @@ const LandingScreen = () => {
             <Text className="text-sm font-semibold leading-8 text-white">
               රුක් · පළතුරු · සේවා
             </Text>
-            <Text className="text-sm font-semibold leading-8 text-white">
-              மரம் · பழம் · சேவை
-            </Text>
           </View>
         </View>
 
