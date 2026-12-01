@@ -80,6 +80,26 @@ const HomeScreen = () => {
     { key: "market", label: t.fruitMarketplace, Icon: Store, tint: "lime" },
   ];
 
+  const getGreetings = () => {
+    let greeting = t.goodMorning;
+
+    const hours = new Date().getHours();
+    if (hours >= 5 && hours < 12) {
+      greeting = t.goodMorning;
+
+    } else if (hours >= 12 && hours < 17) {
+      greeting = t.goodAfternoon;
+
+    } else if (hours >= 17 && hours < 21) {
+      greeting = t.goodEvening;
+      
+    } else {
+      greeting = t.goodNight;
+    }
+
+    return greeting;
+  }
+
   return (
     <View className="flex-1 bg-[#E3F5D0]">
       <ScrollView
@@ -89,7 +109,7 @@ const HomeScreen = () => {
       >
         {/* Greeting */}
         <View className="px-4 pb-4 justify-center items-start">
-          <AppText variant="eyebrow">{t.goodMorning}</AppText>
+          <AppText variant="eyebrow">{getGreetings()}</AppText>
           <AppText variant="display">{user?.displayName}</AppText>
         </View>
 

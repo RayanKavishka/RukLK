@@ -36,7 +36,11 @@ export const translation = {
     loginSuccess: "Login successfully!",
 
     // Home
-    goodMorning: "Good morning,",
+    goodMorning: "Good Morning,",
+    goodAfternoon: "Good Afternoon,",
+    goodEvening: "Good Evening,",
+    goodNight: "Good Night,",
+
     searchPlaceholder: "What service are you looking for?",
     banner: "Trusted tree experts, right at your gate",
     bookNow: "Book now",
@@ -97,6 +101,10 @@ export const translation = {
     loginSuccess: "සාර්ථකව පිවිසුණා!",
 
     goodMorning: "සුබ උදෑසනක්,",
+    goodAfternoon: "සුබ දහවලක්,",
+    goodEvening: "සුබ සන්ධ්‍යාවක්,",
+    goodNight: "සුබ රාත්‍රියක්,",
+
     searchPlaceholder: "ඔබ සොයන සේවාව කුමක්ද?",
     banner: "විශ්වාසවන්ත රුක් සේවා, ඔබේ දොරටුවටම",
     bookNow: "දැන්ම වෙන් කරන්න",
