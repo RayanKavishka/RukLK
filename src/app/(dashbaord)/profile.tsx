@@ -18,12 +18,12 @@ import * as ImagePicker from "expo-image-picker";
 import { translation } from "@/constants/translation";
 import { useAuth } from "@/hooks/useAuth";
 import useTranslation from "@/hooks/useTranslation";
-import { logoutUser } from "@/service/auth.service";
+import { logoutUser } from "@/services/auth.service";
 import {
   ServiceCategory,
   upgradeAsServiceProvider,
-} from "@/service/category.service";
-import { getCurrentUser, updateUserProfile } from "@/service/user.service";
+} from "@/services/category.service";
+import { getCurrentUser, updateUserProfile } from "@/services/user.service";
 import { showError, showSuccess } from "@/utils/toast";
 import { useRouter } from "expo-router";
 import { useLoader } from "@/hooks/useLoader";
@@ -142,7 +142,6 @@ const ProfileScreen = () => {
         }
       } catch {
         if (!cancelled) showError(t.somethingWrong);
-
       } finally {
         hideLoader();
       }
@@ -216,7 +215,6 @@ const ProfileScreen = () => {
 
     setLoading(true);
     try {
-   
       await updateUserProfile({
         uid: user.uid,
         fullName: fullName.trim(),
@@ -226,14 +224,13 @@ const ProfileScreen = () => {
         profilePic,
       });
 
-
       if (isProvider && !alreadyProvider && serviceCategory) {
         await upgradeAsServiceProvider({
           serviceCategory,
           address: address.trim(),
           image: serviceImage,
         });
-    
+
         setAlreadyProvider(true);
       }
 
@@ -319,79 +316,81 @@ const ProfileScreen = () => {
             </Text>
           </View>
         ) : (
-        <View className="mt-4 rounded-2xl border border-gray-200 bg-gray-50 p-4">
-          <View className="flex-row items-center justify-between">
-            <View className="mr-3 flex-1">
-              <Text className="text-base font-semibold text-gray-900">
-                {t.joinAsProvider}
-              </Text>
-              <Text className="mt-0.5 text-sm text-gray-500">
-                {t.joinAsProviderSubtitle}
-              </Text>
+          <View className="mt-4 rounded-2xl border border-gray-200 bg-gray-50 p-4">
+            <View className="flex-row items-center justify-between">
+              <View className="mr-3 flex-1">
+                <Text className="text-base font-semibold text-gray-900">
+                  {t.joinAsProvider}
+                </Text>
+                <Text className="mt-0.5 text-sm text-gray-500">
+                  {t.joinAsProviderSubtitle}
+                </Text>
+              </View>
+              <View className="rounded-full border border-gray-400 p-0.5">
+                <Switch
+                  value={isProvider}
+                  onValueChange={setIsProvider}
+                  disabled={alreadyProvider}
+                  trackColor={{ false: "#d1d5db", true: "#15803d" }}
+                  thumbColor="#ffffff"
+                  ios_backgroundColor="#d1d5db"
+                />
+              </View>
             </View>
-            <View className="rounded-full border border-gray-400 p-0.5">
-              <Switch
-                value={isProvider}
-                onValueChange={setIsProvider}
-                disabled={alreadyProvider}
-                trackColor={{ false: "#d1d5db", true: "#15803d" }}
-                thumbColor="#ffffff"
-                ios_backgroundColor="#d1d5db"
-              />
-            </View>
-          </View>
 
-          {isProvider && (
-            <View className="mt-5">
-              <Text className="mb-2 text-sm font-medium text-gray-700">
-                {t.serviceCategory}
-              </Text>
-              <View className="mb-4 flex-row flex-wrap">
-                {Object.values(ServiceCategory).map((cat) => {
-                  const active = serviceCategory === cat;
-                  return (
-                    <TouchableOpacity
-                      key={cat}
-                      onPress={() => setServiceCategory(cat)}
-                      className={`mb-2 mr-2 rounded-full border px-4 py-2 ${
-                        active
-                          ? "border-green-700 bg-green-700"
-                          : "border-gray-300 bg-white"
-                      }`}
-                    >
-                      <Text
-                        className={`text-sm ${
-                          active ? "font-semibold text-white" : "text-gray-700"
+            {isProvider && (
+              <View className="mt-5">
+                <Text className="mb-2 text-sm font-medium text-gray-700">
+                  {t.serviceCategory}
+                </Text>
+                <View className="mb-4 flex-row flex-wrap">
+                  {Object.values(ServiceCategory).map((cat) => {
+                    const active = serviceCategory === cat;
+                    return (
+                      <TouchableOpacity
+                        key={cat}
+                        onPress={() => setServiceCategory(cat)}
+                        className={`mb-2 mr-2 rounded-full border px-4 py-2 ${
+                          active
+                            ? "border-green-700 bg-green-700"
+                            : "border-gray-300 bg-white"
                         }`}
                       >
-                        {t[CATEGORY_LABEL[cat]]}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
+                        <Text
+                          className={`text-sm ${
+                            active
+                              ? "font-semibold text-white"
+                              : "text-gray-700"
+                          }`}
+                        >
+                          {t[CATEGORY_LABEL[cat]]}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+
+                <Field
+                  label={t.address}
+                  placeholder={t.addressPlaceholder}
+                  value={address}
+                  onChangeText={setAddress}
+                  multiline
+                  numberOfLines={3}
+                  textAlignVertical="top"
+                  style={{ minHeight: 80 }}
+                />
+
+                <ImageBox
+                  label={t.serviceImage}
+                  hint={t.selectImage}
+                  uri={serviceImage}
+                  heightClass="h-40"
+                  onPress={handlePickServiceImage}
+                />
               </View>
-
-              <Field
-                label={t.address}
-                placeholder={t.addressPlaceholder}
-                value={address}
-                onChangeText={setAddress}
-                multiline
-                numberOfLines={3}
-                textAlignVertical="top"
-                style={{ minHeight: 80 }}
-              />
-
-              <ImageBox
-                label={t.serviceImage}
-                hint={t.selectImage}
-                uri={serviceImage}
-                heightClass="h-40"
-                onPress={handlePickServiceImage}
-              />
-            </View>
-          )}
-        </View>
+            )}
+          </View>
         )}
 
         {/* ---------- Submit ---------- */}
@@ -434,7 +433,5 @@ const ProfileScreen = () => {
     </KeyboardAvoidingView>
   );
 };
-
-
 
 export default ProfileScreen;

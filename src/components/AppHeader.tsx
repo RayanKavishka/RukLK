@@ -13,7 +13,7 @@ import useTranslation from "@/hooks/useTranslation";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useLoader } from "@/hooks/useLoader";
-import { getCurrentUser } from "@/service/user.service";
+import { getCurrentUser } from "@/services/user.service";
 import { showError } from "@/utils/toast";
 import { router } from "expo-router";
 
@@ -44,10 +44,8 @@ const AppHeader = () => {
         hideLoader();
 
         setProfilePic(res.profilePic ?? "");
-
       } catch {
         if (!cancelled) showError(t.somethingWrong);
-
       } finally {
         hideLoader();
       }
@@ -63,14 +61,12 @@ const AppHeader = () => {
   return (
     <View style={styles.container}>
       {/* Logo */}
-      <TouchableOpacity
-        onPress={() => router.replace("/profile")}
-      >
+      <TouchableOpacity onPress={() => router.replace("/profile")}>
         <Image
-        source={{ uri: profilePic }}
-        style={styles.logo}
-        accessibilityLabel="RukLK"
-      />
+          source={{ uri: profilePic }}
+          style={styles.logo}
+          accessibilityLabel="RukLK"
+        />
       </TouchableOpacity>
 
       {/* Search Bar */}
