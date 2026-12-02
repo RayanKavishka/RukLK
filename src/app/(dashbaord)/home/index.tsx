@@ -64,15 +64,63 @@ type Fruit = {
 };
 
 const PROVIDERS: Provider[] = [
-  { id: "1", name: "sunilPerera", service: "coconutHarvesting", km: "1.8", rating: "4.8 (126)", price: "1,500", Icon: Sprout, tint: "green" },
-  { id: "2", name: "kamalFernando", service: "treeCutting", km: "3.2", rating: "4.7 (89)", price: "4,000", Icon: Scissors, tint: "lime" },
-  { id: "3", name: "raviSelvam", service: "jackfruitArecanut", km: "4.5", rating: "4.9 (212)", price: "1,800", Icon: Apple, tint: "gold" },
+  {
+    id: "1",
+    name: "sunilPerera",
+    service: "coconutHarvesting",
+    km: "1.8",
+    rating: "4.8 (126)",
+    price: "1,500",
+    Icon: Sprout,
+    tint: "green",
+  },
+  {
+    id: "2",
+    name: "kamalFernando",
+    service: "treeCutting",
+    km: "3.2",
+    rating: "4.7 (89)",
+    price: "4,000",
+    Icon: Scissors,
+    tint: "lime",
+  },
+  {
+    id: "3",
+    name: "raviSelvam",
+    service: "jackfruitArecanut",
+    km: "4.5",
+    rating: "4.9 (212)",
+    price: "1,800",
+    Icon: Apple,
+    tint: "gold",
+  },
 ];
 
 const FRUITS: Fruit[] = [
-  { id: "1", name: "kingCoconut", place: "nugegoda", price: "150", Icon: Citrus, tint: "lime" },
-  { id: "2", name: "jackfruit", place: "maharagama", price: "600", Icon: Apple, tint: "gold" },
-  { id: "3", name: "coconut", place: "dehiwala", price: "120", Icon: Sprout, tint: "green" },
+  {
+    id: "1",
+    name: "kingCoconut",
+    place: "nugegoda",
+    price: "150",
+    Icon: Citrus,
+    tint: "lime",
+  },
+  {
+    id: "2",
+    name: "jackfruit",
+    place: "maharagama",
+    price: "600",
+    Icon: Apple,
+    tint: "gold",
+  },
+  {
+    id: "3",
+    name: "coconut",
+    place: "dehiwala",
+    price: "120",
+    Icon: Sprout,
+    tint: "green",
+  },
 ];
 
 const fill = (text: string, value: string) => text.replace("{value}", value);
@@ -83,11 +131,31 @@ const HomeScreen = () => {
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
-  const categories: { key: string; label: string; Icon: LucideIcon; tint: Tint }[] = [
-    { key: "tree", label: t.treeCutting, Icon: TreePine, tint: "green" },
-    { key: "harvest", label: t.fruitHarvesting, Icon: Apple, tint: "gold" },
-    { key: "market", label: t.fruitMarketplace, Icon: Store, tint: "lime" },
+  const categories: {
+    key: string;
+    label: string;
+    Icon: LucideIcon;
+    tint: Tint;
+  }[] = [
+    { key: "cutting", label: t.treeCutting, Icon: TreePine, tint: "green" },
+    { key: "harvesting", label: t.fruitHarvesting, Icon: Apple, tint: "gold" },
+    { key: "selling", label: t.fruitMarketplace, Icon: Store, tint: "lime" },
   ];
+
+  const handleFilterServices = (key: string) => {
+    if (key === "cutting") {
+      router.push("/home/cutting");
+
+    } else if (key === "harvesting") {
+      router.push("/home/harvesting");
+
+    } else if (key === "selling") {
+      router.push("/home/selling");
+
+    } else {
+      router.push("/home");
+    }
+  };
 
   const getGreetings = () => {
     const hours = new Date().getHours();
@@ -103,7 +171,9 @@ const HomeScreen = () => {
       <ScrollView
         className="flex-1"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 68 + Math.max(insets.bottom, 16) + 28 }}
+        contentContainerStyle={{
+          paddingBottom: 68 + Math.max(insets.bottom, 16) + 28,
+        }}
       >
         {/* Greeting */}
         <View className="items-start justify-center px-5 pb-4 pt-1">
@@ -145,7 +215,7 @@ const HomeScreen = () => {
           {categories.map(({ key, label, Icon, tint }) => (
             <Pressable
               key={key}
-              onPress={() => router.push("/explore")}
+              onPress={() => handleFilterServices(key)}
               accessibilityRole="button"
               accessibilityLabel={label}
               className="min-h-[44px] flex-1 items-center gap-2.5 rounded-3xl border border-white/80 bg-white px-1.5 py-4 active:opacity-80"
@@ -190,9 +260,17 @@ const HomeScreen = () => {
                   style={{ backgroundColor: TINT[p.tint].bg }}
                 >
                   {p.image ? (
-                    <Image source={p.image} className="h-16 w-16" resizeMode="cover" />
+                    <Image
+                      source={p.image}
+                      className="h-16 w-16"
+                      resizeMode="cover"
+                    />
                   ) : (
-                    <p.Icon size={28} strokeWidth={2.2} color={TINT[p.tint].fg} />
+                    <p.Icon
+                      size={28}
+                      strokeWidth={2.2}
+                      color={TINT[p.tint].fg}
+                    />
                   )}
                 </View>
                 <View className="absolute -bottom-0.5 -right-0.5 rounded-full bg-white p-px">
@@ -212,7 +290,9 @@ const HomeScreen = () => {
                     <Star size={12} color="#F5B301" fill="#F5B301" />
                     <AppText variant="caption">{p.rating}</AppText>
                   </View>
-                  <AppText variant="price">{fill(t.priceFrom, p.price)}</AppText>
+                  <AppText variant="price">
+                    {fill(t.priceFrom, p.price)}
+                  </AppText>
                 </View>
               </View>
             </Pressable>
@@ -235,7 +315,11 @@ const HomeScreen = () => {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 8, gap: 12 }}
+          contentContainerStyle={{
+            paddingHorizontal: 16,
+            paddingBottom: 8,
+            gap: 12,
+          }}
         >
           {FRUITS.map((f) => (
             <Pressable
@@ -249,7 +333,11 @@ const HomeScreen = () => {
                 style={{ backgroundColor: TINT[f.tint].bg }}
               >
                 {f.image ? (
-                  <Image source={f.image} className="h-[110px] w-full" resizeMode="cover" />
+                  <Image
+                    source={f.image}
+                    className="h-[110px] w-full"
+                    resizeMode="cover"
+                  />
                 ) : (
                   <>
                     <View

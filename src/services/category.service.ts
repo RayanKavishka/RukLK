@@ -45,7 +45,7 @@ export const upgradeAsServiceProvider = async (serviceDetails: ServiceDetail) =>
 };
 
 
-export const getServicesByServiceCategory = async (category: ServiceCategory): Promise<any[]> => {
+export const getServicesByServiceCategory = async (category: ServiceCategory): Promise<any> => {
     try {
         if (!category) {
             throw new Error("Please select service catgeory.");
@@ -71,7 +71,7 @@ export const getServicesByServiceCategory = async (category: ServiceCategory): P
 }
 
 
-export const getServicesByLocation = async (location: string): Promise<any[]> => {
+export const getServicesByLocation = async (location: string): Promise<any> => {
     try {
         if (!location?.trim()) {
             throw new Error("Please enter a location.");
