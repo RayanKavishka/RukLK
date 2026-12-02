@@ -5,7 +5,9 @@ import useTranslation from "@/hooks/useTranslation";
 import { useRouter } from "expo-router";
 import {
   Apple,
+  ArrowRight,
   BadgeCheck,
+  ChevronRight,
   Citrus,
   Scissors,
   Sprout,
@@ -31,6 +33,14 @@ const TINT = {
   lime: { bg: "#EAF8D5", fg: "#3C7D12" },
 };
 type Tint = keyof typeof TINT;
+
+const CARD_SHADOW = {
+  shadowColor: "#0A2414",
+  shadowOpacity: 0.08,
+  shadowRadius: 12,
+  shadowOffset: { width: 0, height: 4 },
+  elevation: 3,
+} as const;
 
 type Provider = {
   id: string;
@@ -65,7 +75,6 @@ const FRUITS: Fruit[] = [
   { id: "3", name: "coconut", place: "dehiwala", price: "120", Icon: Sprout, tint: "green" },
 ];
 
-// Fills "{value}" inside a translated template, e.g. "From Rs. {value}"
 const fill = (text: string, value: string) => text.replace("{value}", value);
 
 const HomeScreen = () => {
@@ -81,24 +90,13 @@ const HomeScreen = () => {
   ];
 
   const getGreetings = () => {
-    let greeting = t.goodMorning;
-
     const hours = new Date().getHours();
-    if (hours >= 5 && hours < 12) {
-      greeting = t.goodMorning;
 
-    } else if (hours >= 12 && hours < 17) {
-      greeting = t.goodAfternoon;
-
-    } else if (hours >= 17 && hours < 21) {
-      greeting = t.goodEvening;
-      
-    } else {
-      greeting = t.goodNight;
-    }
-
-    return greeting;
-  }
+    if (hours >= 5 && hours < 12) return t.goodMorning;
+    if (hours >= 12 && hours < 17) return t.goodAfternoon;
+    if (hours >= 17 && hours < 21) return t.goodEvening;
+    return t.goodNight;
+  };
 
   return (
     <View className="flex-1 bg-[#E3F5D0]">
@@ -108,24 +106,37 @@ const HomeScreen = () => {
         contentContainerStyle={{ paddingBottom: 68 + Math.max(insets.bottom, 16) + 28 }}
       >
         {/* Greeting */}
-        <View className="px-4 pb-4 justify-center items-start">
+        <View className="items-start justify-center px-5 pb-4 pt-1">
           <AppText variant="eyebrow">{getGreetings()}</AppText>
           <AppText variant="display">{user?.displayName}</AppText>
         </View>
 
         {/* Promo banner */}
-        <View className="mx-4 h-[150px] justify-between overflow-hidden rounded-[20px] bg-[#1B5E2A] p-5">
+        <View
+          className="mx-4 h-[164px] justify-between overflow-hidden rounded-[28px] bg-[#1B5E2A] p-5"
+          style={{
+            shadowColor: "#0A2414",
+            shadowOpacity: 0.25,
+            shadowRadius: 16,
+            shadowOffset: { width: 0, height: 8 },
+            elevation: 6,
+          }}
+        >
           <View className="absolute -top-10 right-5 h-[130px] w-[130px] rounded-full bg-[#8ED10F] opacity-30" />
-          <View className="absolute -bottom-12 -right-6 h-[120px] w-[120px] rounded-full bg-[#5FAF3A] opacity-60" />
+          <View className="absolute -bottom-12 -right-6 h-[130px] w-[130px] rounded-full bg-[#5FAF3A] opacity-60" />
+          <View className="absolute bottom-6 right-24 h-9 w-9 rounded-full bg-white opacity-10" />
+
           <AppText variant="banner" className="max-w-[250px]">
             {t.banner}
           </AppText>
+
           <Pressable
             onPress={() => router.push("/explore")}
             accessibilityRole="button"
-            className="min-h-[44px] items-center justify-center self-start rounded-xl bg-[#B4FF5C] px-4"
+            className="min-h-[44px] flex-row items-center justify-center gap-2 self-start rounded-full bg-[#B4FF5C] pl-5 pr-4 active:opacity-80"
           >
             <AppText variant="button">{t.bookNow}</AppText>
+            <ArrowRight size={18} strokeWidth={2.6} color="#1B5E2A" />
           </Pressable>
         </View>
 
@@ -137,7 +148,8 @@ const HomeScreen = () => {
               onPress={() => router.push("/explore")}
               accessibilityRole="button"
               accessibilityLabel={label}
-              className="min-h-[44px] flex-1 items-center gap-2.5 rounded-3xl bg-white px-1.5 py-4 shadow-sm border-2"
+              className="min-h-[44px] flex-1 items-center gap-2.5 rounded-3xl border border-white/80 bg-white px-1.5 py-4 active:opacity-80"
+              style={CARD_SHADOW}
             >
               <View
                 className="h-[54px] w-[54px] items-center justify-center rounded-[18px]"
@@ -151,13 +163,15 @@ const HomeScreen = () => {
         </View>
 
         {/* Nearby providers */}
-        <View className="mt-6 flex-row items-center justify-between px-4">
+        <View className="mt-6 flex-row items-center justify-between px-5">
           <AppText variant="heading">{t.nearbyProviders}</AppText>
           <Pressable
             onPress={() => router.push("/explore")}
-            className="min-h-[44px] justify-center"
+            accessibilityRole="button"
+            className="min-h-[44px] flex-row items-center justify-center gap-0.5"
           >
             <AppText variant="link">{t.seeAll}</AppText>
+            <ChevronRight size={16} strokeWidth={2.5} color="#1E6B2E" />
           </Pressable>
         </View>
 
@@ -166,7 +180,8 @@ const HomeScreen = () => {
             <Pressable
               key={p.id}
               onPress={() => router.push("/explore")}
-              className="flex-row items-center gap-3 rounded-3xl bg-white p-3 shadow-sm"
+              className="flex-row items-center gap-3.5 rounded-3xl border border-white/80 bg-white p-3.5 active:opacity-80"
+              style={CARD_SHADOW}
             >
               {/* Round avatar with verified badge in the corner */}
               <View className="relative">
@@ -192,9 +207,9 @@ const HomeScreen = () => {
                 <AppText variant="caption" numberOfLines={1}>
                   {t[p.service]} · {fill(t.distanceKm, p.km)}
                 </AppText>
-                <View className="mt-1 flex-row items-center justify-between">
-                  <View className="flex-row items-center gap-1">
-                    <Star size={13} color="#F5B301" fill="#F5B301" />
+                <View className="mt-1.5 flex-row items-center justify-between">
+                  <View className="flex-row items-center gap-1 rounded-full bg-[#FFF8E1] px-2 py-0.5">
+                    <Star size={12} color="#F5B301" fill="#F5B301" />
                     <AppText variant="caption">{p.rating}</AppText>
                   </View>
                   <AppText variant="price">{fill(t.priceFrom, p.price)}</AppText>
@@ -205,29 +220,32 @@ const HomeScreen = () => {
         </View>
 
         {/* Recommended fruit sellers */}
-        <View className="mt-6 flex-row items-center justify-between px-4">
+        <View className="mt-6 flex-row items-center justify-between px-5">
           <AppText variant="heading">{t.recommendedSellers}</AppText>
           <Pressable
             onPress={() => router.push("/explore")}
-            className="min-h-[44px] justify-center"
+            accessibilityRole="button"
+            className="min-h-[44px] flex-row items-center justify-center gap-0.5"
           >
             <AppText variant="link">{t.seeAll}</AppText>
+            <ChevronRight size={16} strokeWidth={2.5} color="#1E6B2E" />
           </Pressable>
         </View>
 
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 8, gap: 12 }}
         >
           {FRUITS.map((f) => (
             <Pressable
               key={f.id}
               onPress={() => router.push("/explore")}
-              className="w-[156px] overflow-hidden rounded-3xl bg-white shadow-sm border-2"
+              className="w-[160px] rounded-3xl border border-white/80 bg-white p-2 active:opacity-80"
+              style={CARD_SHADOW}
             >
               <View
-                className="h-[110px] items-center justify-center overflow-hidden"
+                className="h-[110px] items-center justify-center overflow-hidden rounded-[20px]"
                 style={{ backgroundColor: TINT[f.tint].bg }}
               >
                 {f.image ? (
@@ -242,7 +260,7 @@ const HomeScreen = () => {
                   </>
                 )}
               </View>
-              <View className="gap-0.5 p-3">
+              <View className="gap-0.5 px-2 pb-2 pt-2.5">
                 <AppText variant="cardTitle" numberOfLines={1}>
                   {t[f.name]}
                 </AppText>
@@ -260,7 +278,5 @@ const HomeScreen = () => {
     </View>
   );
 };
-
-
 
 export default HomeScreen;

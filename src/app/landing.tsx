@@ -4,7 +4,6 @@ import { useRouter } from "expo-router";
 import { cssInterop } from "nativewind";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 
-// Lets className drive the gradient's style.
 cssInterop(LinearGradient, { className: "style" });
 
 const LandingScreen = () => {

@@ -7,7 +7,7 @@ import {
   TextInput,
   TouchableOpacity,
 } from "react-native";
-import { Search } from "lucide-react-native";
+import { Search, User } from "lucide-react-native";
 import useLang from "@/hooks/useLang";
 import useTranslation from "@/hooks/useTranslation";
 import { useEffect, useState } from "react";
@@ -60,16 +60,23 @@ const AppHeader = () => {
 
   return (
     <View style={styles.container}>
-      {/* Logo */}
-      <TouchableOpacity onPress={() => router.replace("/profile")}>
-        <Image
-          source={{ uri: profilePic }}
-          style={styles.logo}
-          accessibilityLabel="RukLK"
-        />
+      <TouchableOpacity
+        activeOpacity={0.85}
+        onPress={() => router.replace("/profile")}
+        style={styles.avatar}
+      >
+        {profilePic ? (
+          <Image
+            source={{ uri: profilePic }}
+            style={styles.avatarImage}
+            resizeMode="cover"
+            accessibilityLabel="RukLK"
+          />
+        ) : (
+          <User size={26} color="#86EFAC" />
+        )}
       </TouchableOpacity>
 
-      {/* Search Bar */}
       <View style={styles.searchContainer}>
         <TextInput
           placeholder={t.searchPlaceholder}
@@ -85,7 +92,6 @@ const AppHeader = () => {
         </Pressable>
       </View>
 
-      {/* Language Toggle */}
       <View style={styles.languageContainer}>
         {(["en", "සිං"] as const).map((language) => (
           <Pressable
@@ -117,15 +123,45 @@ const styles = StyleSheet.create({
     height: 68,
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 12,
-    gap: 8,
+    paddingHorizontal: 14,
+    gap: 10,
     backgroundColor: "#E3F5D0",
   },
 
-  logo: {
-    width: 38,
-    height: 38,
-    borderRadius: 7,
+  avatar: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    borderWidth: 2,
+    borderColor: "#FFFFFF",
+    backgroundColor: "#F0FDF4",
+    alignItems: "center",
+    justifyContent: "center",
+    shadowColor: "#0A2414",
+    shadowOpacity: 0.2,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 3,
+  },
+
+  avatarImage: {
+    width: "100%",
+    height: "100%",
+    borderRadius: 25,
+  },
+
+  cameraBadge: {
+    position: "absolute",
+    bottom: -3,
+    right: -3,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    borderWidth: 1.5,
+    borderColor: "#FFFFFF",
+    backgroundColor: "#15803D",
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   searchContainer: {
@@ -134,49 +170,67 @@ const styles = StyleSheet.create({
     height: 44,
     flexDirection: "row",
     alignItems: "center",
-    gap: 7,
-    paddingHorizontal: 8,
-    borderRadius: 11,
+    gap: 8,
+    paddingLeft: 14,
+    paddingRight: 6,
+    borderRadius: 22,
     backgroundColor: "#FFFFFF",
+    borderWidth: 1,
+    borderColor: "rgba(30,107,46,0.12)",
+    shadowColor: "#0A2414",
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 2,
   },
 
   searchInput: {
     flex: 1,
-    paddingLeft: 5,
     minWidth: 0,
-    fontSize: 12,
+    fontSize: 13,
     color: "#202820",
-    paddingVertical: 1,
+    paddingVertical: 0,
   },
 
   searchButton: {
-    width: 32,
+    width: 56,
     height: 32,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 8,
+    borderRadius: 16,
     backgroundColor: "#1E6B2E",
   },
 
   languageContainer: {
     flexDirection: "row",
-    padding: 2,
-    borderRadius: 9,
-    backgroundColor: "#F1F5F1",
+    alignItems: "center",
+    padding: 3,
+    borderRadius: 20,
+    backgroundColor: "rgba(255,255,255,0.7)",
+    borderWidth: 1,
+    borderColor: "rgba(30,107,46,0.18)",
   },
 
   languageButton: {
-    paddingHorizontal: 6,
-    paddingVertical: 8,
-    borderRadius: 7,
+    minWidth: 34,
+    height: 30,
+    paddingHorizontal: 8,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
   },
 
   activeLanguage: {
     backgroundColor: "#1E6B2E",
+    shadowColor: "#1E6B2E",
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
 
   languageText: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: "700",
     color: "#3F4A43",
   },
