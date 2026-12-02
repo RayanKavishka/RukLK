@@ -1,7 +1,7 @@
 import Screen from "@/components/Screen";
 import { useKeyboardVisible } from "@/hooks/useKeyboardVisible";
 import { useLoader } from "@/hooks/useLoader";
-import { registerUser } from "@/service/auth.service";
+import { registerUser } from "@/services/auth.service";
 import { showError, showSuccess } from "@/utils/toast";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
@@ -41,12 +41,10 @@ const RegisterScreen = () => {
       await registerUser(fullName.trim(), email.trim(), password);
       showSuccess("Your account has been created successfully.");
       router.replace("/login");
-
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Something went wrong.";
       showError(message);
-
     } finally {
       hideLoader();
     }
@@ -191,7 +189,5 @@ const RegisterScreen = () => {
     </Screen>
   );
 };
-
-
 
 export default RegisterScreen;

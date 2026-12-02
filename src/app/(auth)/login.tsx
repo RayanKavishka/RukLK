@@ -1,7 +1,7 @@
 import Screen from "@/components/Screen";
 import { useKeyboardVisible } from "@/hooks/useKeyboardVisible";
 import { useLoader } from "@/hooks/useLoader";
-import { loginUser } from "@/service/auth.service";
+import { loginUser } from "@/services/auth.service";
 import { showError, showSuccess } from "@/utils/toast";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
@@ -35,12 +35,10 @@ const LoginScreen = () => {
       showSuccess("Login successfully!");
 
       router.replace("/home");
-
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Something went wrong.";
       showError(message);
-
     } finally {
       hideLoader();
     }
@@ -140,9 +138,7 @@ const LoginScreen = () => {
             </TouchableOpacity>
 
             <View className="flex-row flex-wrap items-center justify-center gap-1.5">
-              <Text className="text-[13px] text-[#55605A]">
-                New to RukLK?
-              </Text>
+              <Text className="text-[13px] text-[#55605A]">New to RukLK?</Text>
               <TouchableOpacity
                 onPress={() => router.replace("/register")}
                 className="min-h-[44px] justify-center"
@@ -158,7 +154,5 @@ const LoginScreen = () => {
     </Screen>
   );
 };
-
-
 
 export default LoginScreen;
