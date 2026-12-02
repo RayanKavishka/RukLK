@@ -1,9 +1,10 @@
 import AppHeader from "@/components/AppHeader";
 import Screen from "@/components/Screen";
+import useTranslation from "@/hooks/useTranslation";
 import { MaterialIcons } from "@react-native-vector-icons/material-icons";
 import { BlurView } from "expo-blur";
 import { Tabs } from "expo-router";
-import { ColorValue, Pressable, StyleSheet, Text, View } from "react-native";
+import { ColorValue, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type IconName = React.ComponentProps<typeof MaterialIcons>["name"];
@@ -71,6 +72,8 @@ const CustomTabButton = ({
 const DashboardLayout = () => {
   const insets = useSafeAreaInsets();
 
+  const { t } = useTranslation();
+
   return (
     <Screen bg={"#E3F5D0"} dark={false}>
       <Tabs
@@ -135,7 +138,7 @@ const DashboardLayout = () => {
         <Tabs.Screen
           name="home"
           options={{
-            title: "Home",
+            title: `${t.home}`,
             tabBarIcon: ({ color, focused }) => (
               <TabIcon
                 active="other-houses"
@@ -150,7 +153,7 @@ const DashboardLayout = () => {
         <Tabs.Screen
           name="explore"
           options={{
-            title: "Explore",
+            title: `${t.explore}`,
             tabBarIcon: ({ color, focused }) => (
               <TabIcon
                 active="travel-explore"
@@ -165,7 +168,7 @@ const DashboardLayout = () => {
         <Tabs.Screen
           name="profile"
           options={{
-            title: "Profile",
+            title: `${t.profile}`,
             tabBarIcon: ({ color, focused }) => (
               <TabIcon
                 active="face-retouching-natural"
