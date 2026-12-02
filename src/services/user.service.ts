@@ -36,7 +36,7 @@ export interface FullUser {
   profilePic: string;
   serviceCategory?: ServiceCategory;
   address?: string;
-  image?: string;
+  serviceImgUrl?: string;
 }
 
 const isRemoteUrl = (uri?: string | null): uri is string =>
