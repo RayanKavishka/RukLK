@@ -5,23 +5,73 @@ import {
   Pressable,
   StyleSheet,
   TextInput,
+  TouchableOpacity,
 } from "react-native";
 import { Search } from "lucide-react-native";
 import useLang from "@/hooks/useLang";
 import useTranslation from "@/hooks/useTranslation";
+import { useEffect, useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { useLoader } from "@/hooks/useLoader";
+import { getCurrentUser } from "@/service/user.service";
+import { showError } from "@/utils/toast";
+import { router } from "expo-router";
 
 const AppHeader = () => {
   const { lang, setLang } = useLang();
   const { t } = useTranslation();
+  const [profilePic, setProfilePic] = useState<string>("");
+  const { user } = useAuth();
+  const { showLoader, hideLoader } = useLoader();
+
+  useEffect(() => {
+    if (!user) return;
+
+    let cancelled = false;
+
+    const loadUser = async () => {
+      try {
+        showLoader();
+        const res = await getCurrentUser();
+
+        if (cancelled) return;
+
+        if (!res) {
+          showError(t.somethingWrong);
+          return;
+        }
+
+        hideLoader();
+
+        setProfilePic(res.profilePic ?? "");
+
+      } catch {
+        if (!cancelled) showError(t.somethingWrong);
+
+      } finally {
+        hideLoader();
+      }
+    };
+
+    loadUser();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.uid]);
 
   return (
     <View style={styles.container}>
       {/* Logo */}
-      <Image
-        source={require("@/assets/images/icon.png")}
+      <TouchableOpacity
+        onPress={() => router.replace("/profile")}
+      >
+        <Image
+        source={{ uri: profilePic }}
         style={styles.logo}
         accessibilityLabel="RukLK"
       />
+      </TouchableOpacity>
 
       {/* Search Bar */}
       <View style={styles.searchContainer}>

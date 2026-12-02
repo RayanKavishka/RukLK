@@ -38,6 +38,7 @@ export const registerUser = async (
         });
 
     } catch (error) {
+        console.error("Error in registerUser()", error);
         throw new Error(getFirebaseErrorMessage(error));
     }
 };
@@ -45,13 +46,14 @@ export const registerUser = async (
 
 export const loginUser = async (email: string, password: string) => {
     try {
-    const userCredential = await signInWithEmailAndPassword(
+    await signInWithEmailAndPassword(
         auth,
         email.trim().toLowerCase(),
         password,
     );
 
     } catch (error) {
+        console.error("Error in loginUser()", error);
         throw new Error(getFirebaseErrorMessage(error));
     }
 };
