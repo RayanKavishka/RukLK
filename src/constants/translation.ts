@@ -42,12 +42,14 @@ export const translation = {
     goodNight: "Good Night,",
 
     searchPlaceholder: "What service are you looking for?",
+    searchLocation: "Explore service",
     banner: "Trusted tree experts, right at your gate",
     bookNow: "Book now",
     treeCutting: "Tree Cutting",
     fruitHarvesting: "Coconut Harvesting",
     fruitMarketplace: "Coconut Marketplace",
     nearbyProviders: "Nearby providers",
+    newProviders: "New providers",
 
     seeAll: "See all",
     recommendedSellers: "Recommended coconut sellers",
@@ -83,7 +85,7 @@ export const translation = {
     profileSaved: "Your profile has been updated successfully.",
     emailInvalid: "Please enter a valid email address.",
     phoneInvalid: "Please enter a valid phone number.",
-    rukLKServices: "RukLK Services"
+    rukLKServices: "RukLK Services",
   },
 
   සිං: {
@@ -97,6 +99,7 @@ export const translation = {
     language: "භාෂාව",
     logout: "ඉවත් වන්න",
     somethingWrong: "යම් දෙයක් වැරදී ඇත.",
+    searchLocation: "සේවාව ගවේෂණය කරන්න",
 
     signIn: "පිවිසෙන්න",
     createAccount: "ගිණුමක් සාදන්න",
@@ -131,6 +134,7 @@ export const translation = {
     fruitHarvesting: "පොල් කැඩීම",
     fruitMarketplace: "පොල් වෙළඳපොල",
     nearbyProviders: "අවට සේවා සපයන්නන්",
+    newProviders: "නව සේවා සපයන්නන්",
     seeAll: "සියල්ල බලන්න",
     recommendedSellers: "නිර්දේශිත පොල් විකුණුම්කරුවන්",
     priceFrom: "රු. {value} සිට",
@@ -164,6 +168,6 @@ export const translation = {
     profileSaved: "ඔබේ පැතිකඩ සාර්ථකව යාවත්කාලීන කරන ලදී.",
     emailInvalid: "කරුණාකර වලංගු විද්‍යුත් තැපෑලක් ඇතුළත් කරන්න.",
     phoneInvalid: "කරුණාකර වලංගු දුරකථන අංකයක් ඇතුළත් කරන්න.",
-    rukLKServices: "RukLK සේවාවන්"
+    rukLKServices: "RukLK සේවාවන්",
   },
 };

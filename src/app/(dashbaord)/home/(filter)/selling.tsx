@@ -29,13 +29,14 @@ const SellingScreen = () => {
       const res = await getServicesByServiceCategory(
         ServiceCategory.FRUIT_SELLERS
       );
-      console.log(res)
       setProviders(res);
+
     } catch (error) {
       setError(error);
       const message =
         error instanceof Error ? error.message : "Something went wrong.";
       showError(message);
+      
     } finally {
       hideLoader();
     }

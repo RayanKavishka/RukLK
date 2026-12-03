@@ -1,8 +1,5 @@
 import { StyleSheet, Text, TextProps } from "react-native";
 
-// One shared type scale for the whole app, so every screen looks consistent.
-// Uses StyleSheet (like AppHeader), so it needs no Tailwind config changes.
-// Line heights are generous because Sinhala and Tamil letters are taller.
 export type TextVariant =
   | "display" // big name / hero text
   | "heading" // section titles
