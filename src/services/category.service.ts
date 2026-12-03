@@ -4,7 +4,7 @@ import { getAuth } from "firebase/auth";
 import { collection, doc, getDoc, getDocs, limit, orderBy, query, updateDoc, where } from "firebase/firestore";
 import { UserRole } from "./user.service";
 import { getFirebaseErrorMessage } from "@/utils/firebaseError";
-import { SortDesc } from "lucide-react-native";
+
 
 export enum ServiceCategory {
     TREE_CUTTER = "TREE_CUTTER",
