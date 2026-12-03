@@ -6,6 +6,7 @@ import {
   StyleSheet,
   TextInput,
   TouchableOpacity,
+  Keyboard,
 } from "react-native";
 import { Search, User } from "lucide-react-native";
 import useLang from "@/hooks/useLang";
@@ -23,6 +24,22 @@ const AppHeader = () => {
   const [profilePic, setProfilePic] = useState<string>("");
   const { user } = useAuth();
   const { showLoader, hideLoader } = useLoader();
+  const [locationTxt, setLocationTxt] = useState<string>("");
+
+
+  const handleLocationSearch = () => {
+    const searchText = locationTxt === "" ? "colombo" : locationTxt;
+
+    router.push({
+      pathname: "/explore",
+      params: {
+        locationTxt: searchText
+      }
+    });
+
+    setLocationTxt("");
+    Keyboard.dismiss();
+  }
 
   useEffect(() => {
     if (!user) return;
@@ -79,13 +96,15 @@ const AppHeader = () => {
 
       <View style={styles.searchContainer}>
         <TextInput
-          placeholder={t.searchPlaceholder}
+          placeholder={t.searchLocation}
           placeholderTextColor="#8A948D"
           style={styles.searchInput}
+          value={locationTxt}
+          onChangeText={setLocationTxt}
         />
 
         <Pressable
-          onPress={() => console.log("Search pressed")}
+          onPress={handleLocationSearch}
           style={styles.searchButton}
         >
           <Search size={17} color="#FFFFFF" />

@@ -1,28 +1,21 @@
 import AppText from "@/components/AppText";
+import ProviderCard from "@/components/ProviderCard";
 import { translation } from "@/constants/translation";
 import { useAuth } from "@/hooks/useAuth";
 import useTranslation from "@/hooks/useTranslation";
-import { useRouter } from "expo-router";
+import { getNewestFiveServices } from "@/services/category.service";
+import { FullUser } from "@/services/user.service";
+import { showError } from "@/utils/toast";
+import { useFocusEffect, useRouter } from "expo-router";
 import {
   Apple,
   ArrowRight,
-  BadgeCheck,
-  ChevronRight,
-  Citrus,
-  Scissors,
-  Sprout,
-  Star,
   Store,
   TreePine,
   type LucideIcon,
 } from "lucide-react-native";
-import {
-  Image,
-  ImageSourcePropType,
-  Pressable,
-  ScrollView,
-  View,
-} from "react-native";
+import { useCallback, useState } from "react";
+import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type Key = keyof typeof translation.en;
@@ -42,94 +35,44 @@ const CARD_SHADOW = {
   elevation: 3,
 } as const;
 
-type Provider = {
-  id: string;
-  name: Key;
-  service: Key;
-  km: string;
-  rating: string;
-  price: string;
-  Icon: LucideIcon;
-  tint: Tint;
-  image?: ImageSourcePropType;
-};
-type Fruit = {
-  id: string;
-  name: Key;
-  place: Key;
-  price: string;
-  Icon: LucideIcon;
-  tint: Tint;
-  image?: ImageSourcePropType;
-};
-
-const PROVIDERS: Provider[] = [
-  {
-    id: "1",
-    name: "sunilPerera",
-    service: "coconutHarvesting",
-    km: "1.8",
-    rating: "4.8 (126)",
-    price: "1,500",
-    Icon: Sprout,
-    tint: "green",
-  },
-  {
-    id: "2",
-    name: "kamalFernando",
-    service: "treeCutting",
-    km: "3.2",
-    rating: "4.7 (89)",
-    price: "4,000",
-    Icon: Scissors,
-    tint: "lime",
-  },
-  {
-    id: "3",
-    name: "raviSelvam",
-    service: "jackfruitArecanut",
-    km: "4.5",
-    rating: "4.9 (212)",
-    price: "1,800",
-    Icon: Apple,
-    tint: "gold",
-  },
-];
-
-const FRUITS: Fruit[] = [
-  {
-    id: "1",
-    name: "kingCoconut",
-    place: "nugegoda",
-    price: "150",
-    Icon: Citrus,
-    tint: "lime",
-  },
-  {
-    id: "2",
-    name: "jackfruit",
-    place: "maharagama",
-    price: "600",
-    Icon: Apple,
-    tint: "gold",
-  },
-  {
-    id: "3",
-    name: "coconut",
-    place: "dehiwala",
-    price: "120",
-    Icon: Sprout,
-    tint: "green",
-  },
-];
-
-const fill = (text: string, value: string) => text.replace("{value}", value);
-
 const HomeScreen = () => {
   const { t } = useTranslation();
   const { user } = useAuth();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+
+  const [newProviders, setNewProviders] = useState<FullUser[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useFocusEffect(
+    useCallback(() => {
+      let isActive = true;
+
+      const fetchNewestProviders = async () => {
+        try {
+          setLoading(true);
+          const res = await getNewestFiveServices();
+
+          if (isActive) {
+            setNewProviders(res);
+          }
+        } catch (error) {
+          console.error(error);
+          showError(t.somethingWrong);
+        } finally {
+          if (isActive) {
+            setLoading(false);
+          }
+        }
+      };
+
+      fetchNewestProviders();
+
+      return () => {
+        isActive = false;
+      };
+    }, [])
+  );
 
   const categories: {
     key: string;
@@ -232,139 +175,27 @@ const HomeScreen = () => {
           ))}
         </View>
 
-        {/* Nearby providers */}
+        {/* Newest providers */}
         <View className="mt-6 flex-row items-center justify-between px-5">
-          <AppText variant="heading">{t.nearbyProviders}</AppText>
-          <Pressable
-            onPress={() => router.push("/explore")}
-            accessibilityRole="button"
-            className="min-h-[44px] flex-row items-center justify-center gap-0.5"
-          >
-            <AppText variant="link">{t.seeAll}</AppText>
-            <ChevronRight size={16} strokeWidth={2.5} color="#1E6B2E" />
-          </Pressable>
+          <AppText variant="heading">{t.newProviders}</AppText>
         </View>
 
-        <View className="gap-3 px-4">
-          {PROVIDERS.map((p) => (
-            <Pressable
-              key={p.id}
-              onPress={() => router.push("/explore")}
-              className="flex-row items-center gap-3.5 rounded-3xl border border-white/80 bg-white p-3.5 active:opacity-80"
-              style={CARD_SHADOW}
-            >
-              {/* Round avatar with verified badge in the corner */}
-              <View className="relative">
-                <View
-                  className="h-16 w-16 items-center justify-center overflow-hidden rounded-full"
-                  style={{ backgroundColor: TINT[p.tint].bg }}
-                >
-                  {p.image ? (
-                    <Image
-                      source={p.image}
-                      className="h-16 w-16"
-                      resizeMode="cover"
-                    />
-                  ) : (
-                    <p.Icon
-                      size={28}
-                      strokeWidth={2.2}
-                      color={TINT[p.tint].fg}
-                    />
-                  )}
-                </View>
-                <View className="absolute -bottom-0.5 -right-0.5 rounded-full bg-white p-px">
-                  <BadgeCheck size={20} color="#1E6B2E" fill="#B4FF5C" />
-                </View>
-              </View>
-
-              <View className="flex-1">
-                <AppText variant="cardTitle" numberOfLines={1}>
-                  {t[p.name]}
-                </AppText>
-                <AppText variant="caption" numberOfLines={1}>
-                  {t[p.service]} · {fill(t.distanceKm, p.km)}
-                </AppText>
-                <View className="mt-1.5 flex-row items-center justify-between">
-                  <View className="flex-row items-center gap-1 rounded-full bg-[#FFF8E1] px-2 py-0.5">
-                    <Star size={12} color="#F5B301" fill="#F5B301" />
-                    <AppText variant="caption">{p.rating}</AppText>
-                  </View>
-                  <AppText variant="price">
-                    {fill(t.priceFrom, p.price)}
-                  </AppText>
-                </View>
-              </View>
-            </Pressable>
-          ))}
+        <View className="px-4 pt-2">
+          {loading && newProviders.length === 0 ? (
+            <View className="items-center justify-center py-10">
+              <ActivityIndicator size="large" color="#1E6B2E" />
+            </View>
+          ) : (
+            newProviders.map((pro) => (
+              <ProviderCard key={pro.uid} provider={pro} />
+            ))
+          )}
         </View>
-
-        {/* Recommended fruit sellers */}
-        <View className="mt-6 flex-row items-center justify-between px-5">
-          <AppText variant="heading">{t.recommendedSellers}</AppText>
-          <Pressable
-            onPress={() => router.push("/explore")}
-            accessibilityRole="button"
-            className="min-h-[44px] flex-row items-center justify-center gap-0.5"
-          >
-            <AppText variant="link">{t.seeAll}</AppText>
-            <ChevronRight size={16} strokeWidth={2.5} color="#1E6B2E" />
-          </Pressable>
-        </View>
-
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{
-            paddingHorizontal: 16,
-            paddingBottom: 8,
-            gap: 12,
-          }}
-        >
-          {FRUITS.map((f) => (
-            <Pressable
-              key={f.id}
-              onPress={() => router.push("/explore")}
-              className="w-[160px] rounded-3xl border border-white/80 bg-white p-2 active:opacity-80"
-              style={CARD_SHADOW}
-            >
-              <View
-                className="h-[110px] items-center justify-center overflow-hidden rounded-[20px]"
-                style={{ backgroundColor: TINT[f.tint].bg }}
-              >
-                {f.image ? (
-                  <Image
-                    source={f.image}
-                    className="h-[110px] w-full"
-                    resizeMode="cover"
-                  />
-                ) : (
-                  <>
-                    <View
-                      className="absolute -right-6 -top-6 h-[90px] w-[90px] rounded-full opacity-40"
-                      style={{ backgroundColor: TINT[f.tint].fg }}
-                    />
-                    <f.Icon size={44} strokeWidth={2} color={TINT[f.tint].fg} />
-                  </>
-                )}
-              </View>
-              <View className="gap-0.5 px-2 pb-2 pt-2.5">
-                <AppText variant="cardTitle" numberOfLines={1}>
-                  {t[f.name]}
-                </AppText>
-                <AppText variant="caption" numberOfLines={1}>
-                  {t[f.place]}
-                </AppText>
-                <AppText variant="price" className="mt-1">
-                  {fill(t.priceEach, f.price)}
-                </AppText>
-              </View>
-            </Pressable>
-          ))}
-        </ScrollView>
       </ScrollView>
     </View>
   );
 };
+
+
 
 export default HomeScreen;
