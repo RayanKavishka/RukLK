@@ -61,8 +61,10 @@ const AppHeader = () => {
         hideLoader();
 
         setProfilePic(res.profilePic ?? "");
+
       } catch {
         if (!cancelled) showError(t.somethingWrong);
+        
       } finally {
         hideLoader();
       }

@@ -1,10 +1,10 @@
 import AppText from "@/components/AppText";
 import ProviderCard from "@/components/ProviderCard";
 import { translation } from "@/constants/translation";
-import { useAuth } from "@/hooks/useAuth";
+import { useLoader } from "@/hooks/useLoader";
 import useTranslation from "@/hooks/useTranslation";
 import { getNewestFiveServices } from "@/services/category.service";
-import { FullUser } from "@/services/user.service";
+import { FullUser, getCurrentUser } from "@/services/user.service";
 import { showError } from "@/utils/toast";
 import { useFocusEffect, useRouter } from "expo-router";
 import {
@@ -37,36 +37,42 @@ const CARD_SHADOW = {
 
 const HomeScreen = () => {
   const { t } = useTranslation();
-  const { user } = useAuth();
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
   const [newProviders, setNewProviders] = useState<FullUser[]>([]);
+  const [currentUser, setCurrentUser] = useState<FullUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const { showLoader, hideLoader } = useLoader();
 
   useFocusEffect(
     useCallback(() => {
       let isActive = true;
 
-      const fetchNewestProviders = async () => {
+      const fetchHomeScreenDetails = async () => {
         try {
-          setLoading(true);
+          showLoader();
           const res = await getNewestFiveServices();
+          const me = await getCurrentUser();
 
           if (isActive) {
             setNewProviders(res);
+            setCurrentUser(me);
           }
+          hideLoader();
+
         } catch (error) {
           console.error(error);
           showError(t.somethingWrong);
+
         } finally {
           if (isActive) {
-            setLoading(false);
+            hideLoader();
           }
         }
       };
 
-      fetchNewestProviders();
+      fetchHomeScreenDetails();
 
       return () => {
         isActive = false;
@@ -121,7 +127,7 @@ const HomeScreen = () => {
         {/* Greeting */}
         <View className="items-start justify-center px-5 pb-4 pt-1">
           <AppText variant="eyebrow">{getGreetings()}</AppText>
-          <AppText variant="display">{user?.displayName}</AppText>
+          <AppText variant="display">{currentUser?.fullName}</AppText>
         </View>
 
         {/* Promo banner */}
