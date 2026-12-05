@@ -1,13 +1,14 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getApp, getApps, initializeApp } from "firebase/app";
+import { initializeApp } from "firebase/app";
+
 import {
-  getAuth,
   initializeAuth,
-  // @ts-ignore
+  // @ts-expect-error Missing React Native export in Firebase TypeScript declarations
   getReactNativePersistence,
 } from "firebase/auth";
+
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getFirestore } from "firebase/firestore";
-import { Platform } from "react-native";
+
 
 const firebaseConfig = {
   apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
@@ -16,26 +17,13 @@ const firebaseConfig = {
   storageBucket: "ruklk-2026.firebasestorage.app",
   messagingSenderId: "268269185109",
   appId: "1:268269185109:web:8be993dbb6cb6681294cdc",
-  measurementId: "G-RJ010P22BG",
+  measurementId: "G-RJ010P22BG"
 };
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
 
-function createAuth() {
-  // Web and the server export step don't have React Native persistence
-  if (Platform.OS === "web") return getAuth(app);
+export const auth = initializeAuth(app, {
+  persistence: getReactNativePersistence(AsyncStorage),
+});
 
-  try {
-    return initializeAuth(app, {
-      persistence: getReactNativePersistence(AsyncStorage),
-    });
-    
-  } catch (e: any) {
-    // Already initialized (Fast Refresh)
-    if (e.code === "auth/already-initialized") return getAuth(app);
-    throw e;
-  }
-}
-
-export const auth = createAuth();
 export const db = getFirestore(app);
