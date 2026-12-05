@@ -87,7 +87,6 @@ export const updateUserProfile = async (userDetails: IUser) => {
       : await getPublicImageUrl(userDetails.profilePic, user.uid);
 
     await updateDoc(userRef, {
-      role: UserRole.CUSTOMER,
       fullName: userDetails.fullName,
       phoneNo: userDetails.phoneNo,
       whatsAppNo: userDetails.whatsAppNo,

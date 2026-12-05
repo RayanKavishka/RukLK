@@ -9,6 +9,7 @@ import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 
 import { auth, db } from "../config/firebase";
 import { getFirebaseErrorMessage } from "@/utils/firebaseError";
+import { UserRole } from "./user.service";
 
 export const registerUser = async (
     fullName: string,
@@ -33,6 +34,7 @@ export const registerUser = async (
             uid: user.uid,
             fullName: fullName.trim(),
             email: user.email,
+            role: UserRole.CUSTOMER,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp(),
         });
